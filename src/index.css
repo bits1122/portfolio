@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "Cinzel", Georgia, serif;
+  --color-brand-navy: #0D2C54;
+  --color-brand-blue: #1D649C;
+  --color-brand-sky: #00A8E8;
+  --color-brand-cream: #FDFBF7;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+}
+
+@keyframes marqueeLoop {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-loop {
+  display: flex;
+  width: max-content;
+  animation: marqueeLoop var(--marquee-duration, 42s) linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee-loop,
+.animate-marquee-loop.is-paused {
+  animation-play-state: paused;
+}
